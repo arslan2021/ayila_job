@@ -1,9 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { Upload, Sparkles, FileText, CheckCircle, ChevronDown } from "lucide-react";
+import { Upload, FileText, CheckCircle, ChevronDown, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroPortrait from "@/assets/hero-portrait.jpg";
 
 const Home = () => {
   return (
@@ -11,40 +10,24 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-background min-h-screen flex items-center justify-center">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="max-w-5xl mx-auto text-center space-y-8">
-            {/* Decorative element */}
-            <div className="flex justify-center mb-4">
-              <Sparkles className="h-16 w-16 text-primary animate-pulse" />
-            </div>
-
-            {/* Main heading with portrait */}
-            <div className="relative inline-block">
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8">
-                <span className="relative">
-                  Resu
-                  {/* Circular portrait overlay */}
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-background shadow-xl z-10">
-                    <img
-                      src={heroPortrait}
-                      alt="Professional"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  Genious
-                </span>
-              </h1>
-            </div>
+          <div className="max-w-5xl mx-auto text-center space-y-12">
+            {/* Main heading */}
+            <h1 className="text-6xl md:text-8xl lg:text-9xl font-light tracking-tight text-foreground">
+              ResuGenious
+            </h1>
 
             {/* Tagline */}
-            <div className="flex flex-wrap justify-center gap-6 text-lg md:text-xl font-medium text-muted-foreground pt-8">
+            <div className="flex flex-wrap justify-center gap-8 text-base md:text-lg font-light text-muted-foreground">
               <span>Smart Resumes</span>
+              <span>•</span>
               <span>Expert Guidance</span>
+              <span>•</span>
               <span>Career Success</span>
             </div>
 
             {/* Scroll indicator */}
-            <div className="pt-12 animate-bounce">
-              <ChevronDown className="h-8 w-8 mx-auto text-muted-foreground" />
+            <div className="pt-16 animate-bounce">
+              <ChevronDown className="h-6 w-6 mx-auto text-muted-foreground" />
             </div>
           </div>
         </div>
@@ -157,7 +140,6 @@ const Home = () => {
                     className="min-h-[200px] resize-none"
                   />
                   <Button className="w-full" size="lg" variant="hero">
-                    <Sparkles className="h-5 w-5 mr-2" />
                     Generate My Resume
                   </Button>
                 </div>
