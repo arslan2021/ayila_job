@@ -1,58 +1,72 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { Upload, Sparkles, FileText, CheckCircle } from "lucide-react";
+import { Upload, Sparkles, FileText, CheckCircle, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-resume.jpg";
+import heroPortrait from "@/assets/hero-portrait.jpg";
 
 const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background to-secondary/30">
-        <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8 animate-fade-in">
-              <div className="space-y-4">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-                  Your Career,{" "}
-                  <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                    Perfectly Crafted
-                  </span>
-                </h1>
-                <p className="text-xl text-muted-foreground max-w-lg">
-                  Smart Resumes, Smarter Opportunities. Stand Out. Get Noticed. Land Success.
-                </p>
-              </div>
-              
-              <p className="text-lg text-foreground/80 max-w-xl">
-                ResuGenious is an intelligent resume builder designed to help professionals and students 
-                create standout resumes in minutes. Leveraging smart templates and expert guidance, 
-                ResuGenious transforms your experience and skills into a resume that opens doors to opportunities.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" variant="hero" asChild>
-                  <Link to="/auth">
-                    <Upload className="h-5 w-5 mr-2" />
-                    Get Started Free
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <Link to="/about">Learn More</Link>
-                </Button>
-              </div>
+      <section className="relative overflow-hidden bg-background min-h-screen flex items-center justify-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="max-w-5xl mx-auto text-center space-y-8">
+            {/* Decorative element */}
+            <div className="flex justify-center mb-4">
+              <Sparkles className="h-16 w-16 text-primary animate-pulse" />
             </div>
 
-            <div className="relative lg:block">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src={heroImage}
-                  alt="Professional resume builder workspace"
-                  className="w-full h-auto object-cover"
-                />
-              </div>
+            {/* Main heading with portrait */}
+            <div className="relative inline-block">
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8">
+                <span className="relative">
+                  Resu
+                  {/* Circular portrait overlay */}
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-background shadow-xl z-10">
+                    <img
+                      src={heroPortrait}
+                      alt="Professional"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  Genious
+                </span>
+              </h1>
+            </div>
+
+            {/* Tagline */}
+            <div className="flex flex-wrap justify-center gap-6 text-lg md:text-xl font-medium text-muted-foreground pt-8">
+              <span>Smart Resumes</span>
+              <span>Expert Guidance</span>
+              <span>Career Success</span>
+            </div>
+
+            {/* Scroll indicator */}
+            <div className="pt-12 animate-bounce">
+              <ChevronDown className="h-8 w-8 mx-auto text-muted-foreground" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Brand Description Section */}
+      <section className="py-20 bg-secondary/30">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center space-y-6">
+            <h2 className="text-3xl md:text-4xl font-bold">Your Career, Perfectly Crafted</h2>
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              ResuGenious is an intelligent resume builder designed to help professionals and students 
+              create standout resumes in minutes. Leveraging smart templates and expert guidance, 
+              ResuGenious transforms your experience and skills into a resume that opens doors to opportunities.
+            </p>
+            <div className="pt-6">
+              <Button size="lg" variant="hero" asChild>
+                <Link to="/auth">
+                  <Upload className="h-5 w-5 mr-2" />
+                  Get Started Free
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
