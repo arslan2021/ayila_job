@@ -5,76 +5,103 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Auth = () => {
   const { toast } = useToast();
+  const { login, register } = useAuth();
+  const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
   const [signInData, setSignInData] = useState({ email: "", password: "" });
-  const [signUpData, setSignUpData] = useState({ 
-    name: "", 
-    email: "", 
-    password: "", 
-    confirmPassword: "" 
+  const [signUpData, setSignUpData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
   });
 
-  const handleSignIn = (e: React.FormEvent) => {
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    
     if (!signInData.email || !signInData.password) {
       toast({
         title: "Error",
         description: "Please fill in all fields",
         variant: "destructive",
+        duration: 6000, // Show validation error for 6 seconds
       });
       return;
     }
-
-    // Here you would typically authenticate with your backend
-    toast({
-      title: "Welcome back!",
-      description: "You've successfully signed in.",
-    });
+    try {
+      setSubmitting(true);
+      await login(signInData.email, signInData.password);
+      toast({ title: "Welcome back!", description: "Signed in successfully." });
+      // Redirect to upload page
+      navigate("/upload", { replace: true });
+    } catch (err: any) {
+      const msg = err?.response?.data?.error || "Sign in failed";
+      toast({
+        title: "Sign in error",
+        description: msg,
+        variant: "destructive",
+        duration: 8000, // Show error for 8 seconds
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleSignUp = (e: React.FormEvent) => {
+  const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    
     if (!signUpData.name || !signUpData.email || !signUpData.password) {
       toast({
         title: "Error",
         description: "Please fill in all required fields",
         variant: "destructive",
+        duration: 6000, // Show validation error for 6 seconds
       });
       return;
     }
-
     if (signUpData.password !== signUpData.confirmPassword) {
       toast({
         title: "Error",
         description: "Passwords do not match",
         variant: "destructive",
+        duration: 6000, // Show validation error for 6 seconds
       });
       return;
     }
-
-    // Here you would typically register with your backend
-    toast({
-      title: "Account created!",
-      description: "Welcome to ResuGenious.",
-    });
+    try {
+      setSubmitting(true);
+      await register(signUpData.email, signUpData.password, signUpData.name);
+      toast({
+        title: "Account created!",
+        description: "Welcome to ResuGenious.",
+      });
+      navigate("/upload", { replace: true });
+    } catch (err: any) {
+      const msg = err?.response?.data?.error || "Sign up failed";
+      toast({
+        title: "Sign up error",
+        description: msg,
+        variant: "destructive",
+        duration: 8000, // Show error for 8 seconds
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-secondary/30 py-12 px-4">
-      <Link 
-        to="/" 
-        className="absolute top-6 left-6 flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-      >
+      <Link
+        to="/"
+        className="absolute top-6 left-6 flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
         <ArrowLeft className="h-4 w-4" />
         <span>Back to Home</span>
       </Link>
-      
+
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link to="/" className="inline-block">
@@ -82,7 +109,9 @@ const Auth = () => {
               ResuGenious
             </h1>
           </Link>
-          <p className="text-muted-foreground">Your Career, Perfectly Crafted</p>
+          <p className="text-muted-foreground">
+            Your Career, Perfectly Crafted
+          </p>
         </div>
 
         <Card className="p-6">
@@ -101,7 +130,9 @@ const Auth = () => {
                     type="email"
                     placeholder="your.email@example.com"
                     value={signInData.email}
-                    onChange={(e) => setSignInData({ ...signInData, email: e.target.value })}
+                    onChange={(e) =>
+                      setSignInData({ ...signInData, email: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -112,11 +143,17 @@ const Auth = () => {
                     type="password"
                     placeholder="••••••••"
                     value={signInData.password}
-                    onChange={(e) => setSignInData({ ...signInData, password: e.target.value })}
+                    onChange={(e) =>
+                      setSignInData({ ...signInData, password: e.target.value })
+                    }
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full" size="lg">
+                <Button
+                  type="submit"
+                  className="w-full"
+                  size="lg"
+                  disabled={submitting}>
                   Sign In
                 </Button>
               </form>
@@ -130,7 +167,9 @@ const Auth = () => {
                     id="signup-name"
                     placeholder="John Doe"
                     value={signUpData.name}
-                    onChange={(e) => setSignUpData({ ...signUpData, name: e.target.value })}
+                    onChange={(e) =>
+                      setSignUpData({ ...signUpData, name: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -141,7 +180,9 @@ const Auth = () => {
                     type="email"
                     placeholder="your.email@example.com"
                     value={signUpData.email}
-                    onChange={(e) => setSignUpData({ ...signUpData, email: e.target.value })}
+                    onChange={(e) =>
+                      setSignUpData({ ...signUpData, email: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -152,7 +193,9 @@ const Auth = () => {
                     type="password"
                     placeholder="••••••••"
                     value={signUpData.password}
-                    onChange={(e) => setSignUpData({ ...signUpData, password: e.target.value })}
+                    onChange={(e) =>
+                      setSignUpData({ ...signUpData, password: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -163,11 +206,20 @@ const Auth = () => {
                     type="password"
                     placeholder="••••••••"
                     value={signUpData.confirmPassword}
-                    onChange={(e) => setSignUpData({ ...signUpData, confirmPassword: e.target.value })}
+                    onChange={(e) =>
+                      setSignUpData({
+                        ...signUpData,
+                        confirmPassword: e.target.value,
+                      })
+                    }
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full" size="lg">
+                <Button
+                  type="submit"
+                  className="w-full"
+                  size="lg"
+                  disabled={submitting}>
                   Create Account
                 </Button>
               </form>

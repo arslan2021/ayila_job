@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import Footer from "@/components/Footer";
+import contactImage from "@/assets/contact.png";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -18,7 +20,7 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Basic validation
     if (!formData.name || !formData.email || !formData.message) {
       toast({
@@ -41,18 +43,18 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-background to-secondary/30 py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Hero Section with Background Image - Full Width */}
+      <section
+        className="relative w-full py-0 bg-cover bg-center bg-no-repeat min-h-[60vh] flex items-end"
+        style={{ backgroundImage: `url(${contactImage})` }}>
+        {/* Overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/40"></div>
+
+        <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10 pb-16">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-              Get in{" "}
-              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Touch
-              </span>
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            <p className="text-2xl text-white max-w-2xl mx-auto font-light leading-relaxed">
+              Have questions? We'd love to hear from you. Send us a message and
+              we'll respond as soon as possible.
             </p>
           </div>
         </div>
@@ -71,7 +73,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1">Email Us</h3>
-                    <p className="text-sm text-muted-foreground">support@resugenious.com</p>
+                    <p className="text-sm text-muted-foreground">
+                      resugenious@techsnip.co
+                    </p>
                   </div>
                 </div>
               </Card>
@@ -83,7 +87,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1">Call Us</h3>
-                    <p className="text-sm text-muted-foreground">+1 (555) 123-4567</p>
+                    <p className="text-sm text-muted-foreground">
+                      +1 (555) 123-4567
+                    </p>
                   </div>
                 </div>
               </Card>
@@ -96,8 +102,9 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold mb-1">Visit Us</h3>
                     <p className="text-sm text-muted-foreground">
-                      123 Career Street<br />
-                      San Francisco, CA 94105
+                      Plot No. 94, Street 7
+                      <br />
+                      I-10/3 Sector, Islamabad, 44800
                     </p>
                   </div>
                 </div>
@@ -114,7 +121,9 @@ const Contact = () => {
                       id="name"
                       placeholder="Your name"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, name: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -125,7 +134,9 @@ const Contact = () => {
                       type="email"
                       placeholder="your.email@example.com"
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
                       required
                     />
                   </div>
@@ -137,7 +148,9 @@ const Contact = () => {
                     id="subject"
                     placeholder="How can we help?"
                     value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, subject: e.target.value })
+                    }
                   />
                 </div>
 
@@ -148,7 +161,9 @@ const Contact = () => {
                     placeholder="Tell us more about your inquiry..."
                     className="min-h-[200px] resize-none"
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
                     required
                   />
                 </div>
@@ -161,6 +176,9 @@ const Contact = () => {
           </div>
         </div>
       </section>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
