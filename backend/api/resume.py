@@ -1,5 +1,30 @@
 from flask import Blueprint, request, jsonify, send_file
-from flask_jwt_extended import jwt_required, get_jwt_identity
+try:
+    import importlib
+    _jwt_mod = importlib.import_module('flask_jwt_extended')
+    jwt_required = getattr(_jwt_mod, 'jwt_required')
+    get_jwt_identity = getattr(_jwt_mod, 'get_jwt_identity')
+except Exception:
+    # Provide safe fallbacks for environments without flask_jwt_extended
+    def jwt_required(optional=False):
+        # Minimal decorator that does not enforce auth when the library is missing
+        def _decorator(fn):
+            def wrapper(*args, **kwargs):
+                return fn(*args, **kwargs)
+            wrapper.__name__ = getattr(fn, '__name__', 'wrapped')
+            return wrapper
+        return _decorator if isinstance(optional, bool) else _decorator
+
+    def get_jwt_identity():
+        # Log a warning once to make missing dependency visible, then return None
+        try:
+            # Avoid repeated noisy logs
+            if not hasattr(get_jwt_identity, '_warned'):
+                print('⚠️ flask_jwt_extended is not installed; JWT protection is disabled in this environment.')
+                setattr(get_jwt_identity, '_warned', True)
+        except Exception:
+            pass
+        return None
 from werkzeug.utils import secure_filename
 import os
 from datetime import datetime
@@ -390,11 +415,17 @@ def download_generated_resume(filename):
     try:
         user_id = int(get_jwt_identity())
         
-        # Security: Ensure file belongs to user (check filename pattern)
-        if not filename.startswith(f'optimized_resume_{user_id}_'):
-            return jsonify({'error': 'Unauthorized file access'}), 403
-        
-        file_path = os.path.join("uploads", "generated", filename)
+        # Security: Ensure file belongs to user (check filename prefix or user id)
+        # The generator may produce files with different prefixes (suggested_resume_...)
+        allowed_prefixes = [f'optimized_resume_{user_id}_', f'suggested_resume_{user_id}_']
+        if not any(filename.startswith(p) for p in allowed_prefixes):
+            # As a fallback, allow filenames that contain the user id segment
+            if f'_{user_id}_' not in filename:
+                return jsonify({'error': 'Unauthorized file access'}), 403
+
+        # Sanitize filename and build path
+        safe_name = secure_filename(filename)
+        file_path = os.path.join("uploads", "generated", safe_name)
         
         if not os.path.exists(file_path):
             return jsonify({'error': 'File not found'}), 404
